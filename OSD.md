@@ -12,12 +12,13 @@ import (module)
 this command imports a file module from the imports directory. it will use 3 of
 the files in the directory. use to add functions. modules are at the end.
 example:
+
 `import kern`
 
 ####functions
 func (function name)"()"
 	
-	commands
+  commands
 
 this declares a function in your code. you must have one named main. 
 example for the main function (does not compile because no imports):
@@ -39,32 +40,42 @@ example:
 
 get the next char in a string and put it in var. use the following function to select a string. This is very good for getting every char in a string using a loop.
 example:
-`String misc="troll"
-byte char=0
-load misc
-in char`
+
+    String misc="troll"
+    byte char=0
+    load misc
+    in char
 
 - load (string)
 
-select the string for the in function
+select the string for the in function. see previous example.
 
 - return
 
 return from a jump as if it were only a call
+example:
+    N return_func()
+    func return_func()
+      return 
 
 - N (function)
 
-jump to instead of calling a function
+jump to instead of calling a function. if the functon hasn't a return, it will go to the next function down from the one called. example is above.
 
 - bits (bits)
 
-select the number of bits to compile for.
+select the number of bits to compile for. just like nasm syntax.
 
 - if (var) (= or !=) (value) (function)
 
 if var (is/isnt) equal to value execute function. pretty simple. note: does not
-call function but jups to it, meaning it WILL NOT RETURN without a return
+call function but jumps to it, meaning it WILL NOT RETURN without a return
 statement.
+example:
+    if foo=28 bail
+    func bail()
+      String p="goodbye cruel world..."
+      print*p
 
 - ASM("(assembly)")
 
