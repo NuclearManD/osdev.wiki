@@ -17,20 +17,22 @@ example:
 ####functions
 func (function name)"()"
 	
-	[commands]
+	commands
 
 this declares a function in your code. you must have one named main. 
 example for the main function (does not compile because no imports):
-`func main()
-  String hi="hello, world!"
-  print*hi
-  return
-`
+
+    func main()
+      String hi="hello, world!"
+      print*hi
+      return
+
 ####miscellaneous functions 
 - halt
 
 halt the execution of your code.
 example:
+
 `halt`
 
 - in (var)
