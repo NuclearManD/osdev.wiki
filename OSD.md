@@ -3,16 +3,19 @@
 OSD stands for operating system development and was originally designed to make assembly programs for custom CPUs. It was adapted to make OSD for making the kernel, which failed due to a lack of core asm functions. Now a module (I will explain later) has been added to access the CNOS kernel. This module helps you make programs for the operating system.
 ##code
 in order to code the operating system you must understand modules, basic programming concepts, and the syntax. It currently supports functions, basic if statements (= and !=), Strings, pointers, variables, inline assembly, and a few more small things. I made a readme for the programming language so I will copy most of that.
------COMMANDS-----
+###COMMANDS
 
-- import (module)
+import (module)
 
 this command imports a file module from the imports directory. it will use 3 of
-the files in the directory. use to add functions.
+the files in the directory. use to add functions. modules are at the end.
+example:
+`import kern`
 
-- func (function name)"()"
-- 	
-- 	[commands]
+####functions
+func (function name)"()"
+	
+	[commands]
 
 this declares a function in your code. you must have one named main.
 
