@@ -2,3 +2,94 @@
 
 OSD stands for operating system development and was originally designed to make assembly programs for custom CPUs. It was adapted to make OSD for making the kernel, which failed due to a lack of core asm functions. Now a module (I will explain later) has been added to access the CNOS kernel. This module helps you make programs for the operating system.
 ##code
+in order to code the operating system you must understand modules, basic programming concepts, and the syntax. It currently supports functions, basic if statements (= and !=), Strings, pointers, variables, inline assembly, and a few more small things. I made a readme for the programming language so I will copy most of that.
+-----COMMANDS-----
+
+- import (module)
+
+this command imports a file module from the imports directory. it will use 3 of
+the files in the directory. use to add functions.
+
+- func (function name)"()"
+- 	
+- 	[commands]
+
+this declares a function in your code. you must have one named main.
+
+- halt
+
+halt the execution of your code.
+
+
+- in (var)
+
+get the next char in a string and put it in var.
+
+- load (string)
+
+select the string for the in function
+
+- return
+
+return from a jump as if it were only a call
+
+- N (function)
+
+jump to instead of calling a function
+
+- bits (bits)
+
+select the number of bits to compile for.
+
+- if (var) (= or !=) (value) (function)
+
+if var (is/isnt) equal to value execute function. pretty simple. note: does not
+call function but jups to it, meaning it WILL NOT RETURN without a return
+statement.
+
+- ASM("(assembly)")
+
+execute raw nasm assembly
+
+-----SYNTAX-----
+
+-- variables
+
+to declare a variable use the following syntax:
+	(type) (name)[= (value)]
+example for a string:
+	String example="Hello World!"
+example for a byte:
+	byte max=255
+to modify an existing variable do the following:
+	(name)=(value)
+for example I could take the variable max I created and do this:
+	max=0
+
+- pointers
+
+to make a pointer use the type point and select a
+value of the location of the variable to be stored. to make this less cryptic I
+will give you another example. You want to store a value P in locatio 0xB8960.
+you would make a pointer and initialize it as 0xB8960, then set it to P. once a
+pointers location has been set, it cannot be changed.
+
+-----TYPES-----
+for types there are int, String, byte, and point.
+
+I will not explain pointers for I would repeat myself. 
+ints are 2 bytes and go to 65,535. bytes are one byte and go to 255.
+
+Strings are constant and store a c string.
+
+-----MODULES-----
+
+there are 4 modules but only 3 working ones. they are BIOS, Boot, Kern, and Mode.
+Mode is incomplete and does not work.
+
+Boot makes your file bootable as long as its compiled state WITHOUT Boot is less
+than 510 bytes.
+
+BIOS adds a few functions like print and waitkey for real mode.
+Kern and BIOS are not compatable because Kern shares the same function names,
+but instead uses the CNOS kernel.
