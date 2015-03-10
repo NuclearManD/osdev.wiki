@@ -3,7 +3,9 @@
 OSD stands for operating system development and was originally designed to make assembly programs for custom CPUs. It was adapted to make OSD for making the kernel, which failed due to a lack of core asm functions. Now a module (I will explain later) has been added to access the CNOS kernel. This module helps you make programs for the operating system.
 ##code
 in order to code the operating system you must understand modules, basic programming concepts, and the syntax. It currently supports functions, basic if statements (= and !=), Strings, pointers, variables, inline assembly, and a few more small things. I made a readme for the programming language so I will copy most of that.
-###COMMANDS
+###commands
+
+####importing modules
 
 import (module)
 
@@ -17,16 +19,28 @@ func (function name)"()"
 	
 	[commands]
 
-this declares a function in your code. you must have one named main.
-
+this declares a function in your code. you must have one named main. 
+example for the main function (does not compile because no imports):
+`func main()
+  String hi="hello, world!"
+  print*hi
+  return
+`
+####miscellaneous functions 
 - halt
 
 halt the execution of your code.
-
+example:
+`halt`
 
 - in (var)
 
-get the next char in a string and put it in var.
+get the next char in a string and put it in var. use the following function to select a string. This is very good for getting every char in a string using a loop.
+example:
+`String misc="troll"
+byte char=0
+load misc
+in char`
 
 - load (string)
 
