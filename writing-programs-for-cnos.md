@@ -5,14 +5,14 @@ first you must choose a language, assembly or OSD. some things are common for bo
 name     : location
  - print    : 0003h
  - cursor   : 0006h
- - cls      : 0009h  scrn   1
- - waitkey  : 000Ch  kernel 1
- - tone     : 000Fh  kernel 1
- - run      : 0012h  fs     1 
- - open     : 0015h  fs     1
- - jmp read     ; 0018h  fs     1
- - jmp sstart   ; 001Bh  ser    0
- - jmp sin      ; 001Eh  ser    0
- -         jmp sout     ; 0021h  ser    0
- -        jmp eject    ; 0024h  fs     1
+ - cls      : 0009h
+ - waitkey  : 000Ch
+ - tone     : 000Fh
+ - run      : 0012h 
+ - open     : 0015h
+ - read     ; 0018h
+ - sstart   ; 001Bh
+ - sin      ; 001Eh
+ - sout     ; 0021h
+ - eject    ; 0024h
  -        jmp end      ; 0027h  kernel 1
