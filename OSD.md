@@ -28,6 +28,7 @@ example for the main function (does not compile because no imports):
       print*hi
       return
 
+to call a function with args use an asterisk (*) then the string WITHOUT spaces
 ####miscellaneous functions 
 - halt
 
